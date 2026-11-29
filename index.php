@@ -1,4 +1,5 @@
 <?php
+$isHomePage = true;
 require_once __DIR__ . '/includes/header.php';
 
 $firstSlide = $HERO_SLIDES[0];
@@ -59,7 +60,7 @@ foreach ($HERO_SLIDES as $s) {
           . '<div id="hero-machine-wrap" class="relative h-full w-full [perspective:1200px] transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]" data-tilt data-testid="hero-machine">'
           . '<img id="hero-machine-img" src="' . e(url($firstSlide['img'])) . '" alt="' . e($firstProduct['name'] ?? '') . '" loading="eager" class="tilt-target absolute inset-0 m-auto max-h-[90%] max-w-[96%] object-contain drop-shadow-[0_40px_40px_rgba(0,0,0,0.55)] [transform-style:preserve-3d]" />'
           . '</div></div>'
-          . '<a id="hero-machine-link" href="' . e(url('/products/' . $firstSlide['slug'])) . '" class="group absolute inset-x-5 bottom-5 flex items-end justify-between gap-4 border-t border-white/15 pt-4" data-testid="hero-machine-link">'
+          . '<a id="hero-machine-link" href="' . e(url('/products/' . $firstSlide['slug'])) . '" class="group absolute inset-x-11 bottom-6 flex items-end justify-between gap-4 border-t border-white/15 pt-4" data-testid="hero-machine-link">'
           . '<span><span id="hero-machine-tag" class="block text-[10px] uppercase tracking-[0.24em] text-white/60">' . e($firstProduct['tag'] ?? '') . '</span>'
           . '<span id="hero-machine-name" class="mt-1 block font-display text-lg font-semibold sm:text-xl">' . e($firstProduct['name'] ?? '') . '</span></span></a>';
       echo render_stage_frame(
@@ -188,26 +189,26 @@ foreach ($HERO_SLIDES as $s) {
         $first = $items[0];
         $firstGlobalIdx = getProductIndex($first['slug']);
     ?>
-      <div class="mt-10 grid gap-8 lg:grid-cols-12 lg:items-stretch <?= $ci === 0 ? '' : 'hidden' ?>" data-home-panel="<?= e($c['id']) ?>">
-        <div class="lg:col-span-7">
-          <a href="<?= e(url('/products/' . $first['slug'])) ?>" class="group relative flex h-full flex-col overflow-hidden bg-paper text-ink" data-home-preview data-testid="product-tile-<?= e($first['slug']) ?>">
-            <div class="relative aspect-[4/3] overflow-hidden lg:min-h-[380px] lg:flex-1">
+      <div class="mt-8 grid gap-8 lg:grid-cols-12 lg:items-start <?= $ci === 0 ? '' : 'hidden' ?>" data-home-panel="<?= e($c['id']) ?>">
+        <div class="lg:col-span-6">
+          <a href="<?= e(url('/products/' . $first['slug'])) ?>" class="group relative flex flex-col overflow-hidden bg-paper text-ink" data-home-preview data-testid="product-tile-<?= e($first['slug']) ?>">
+            <div class="relative aspect-[16/10] overflow-hidden lg:h-[250px]">
               <div class="blueprint-light absolute inset-0 transition-opacity duration-500 group-hover:opacity-60"></div>
               <div class="absolute bottom-[9%] left-1/2 h-6 w-[55%] -translate-x-1/2 rounded-[50%] bg-black/20 blur-xl transition-all duration-700 group-hover:w-[62%]"></div>
-              <img data-preview-img src="<?= e(url($first['image'])) ?>" alt="<?= e($first['name']) ?>" loading="lazy" decoding="async" class="absolute inset-0 m-auto h-[78%] w-[82%] object-contain transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.06]" />
-              <span data-preview-code class="absolute left-5 top-5 text-[11px] font-semibold uppercase tracking-[0.22em] text-ink/55">
+              <img data-preview-img src="<?= e(url($first['image'])) ?>" alt="<?= e($first['name']) ?>" loading="lazy" decoding="async" class="absolute inset-0 m-auto h-[80%] w-[84%] object-contain transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.06]" />
+              <span data-preview-code class="absolute left-5 top-4 text-[11px] font-semibold uppercase tracking-[0.22em] text-ink/55">
                 <?= sprintf('%02d', $firstGlobalIdx + 1) ?>
               </span>
-              <span class="absolute right-5 top-5 inline-flex h-10 w-10 items-center justify-center bg-brand text-white opacity-0 transition-all duration-300 group-hover:opacity-100">
+              <span class="absolute right-4 top-4 inline-flex h-9 w-9 items-center justify-center bg-brand text-white opacity-0 transition-all duration-300 group-hover:opacity-100">
                 <?= icon('arrow-up-right', 'h-4 w-4 transition-transform duration-300 group-hover:rotate-45') ?>
               </span>
             </div>
-            <div class="relative border-t border-ink/10 p-6 sm:p-7">
+            <div class="relative border-t border-ink/10 p-5">
               <span class="absolute left-0 top-[-1px] h-px w-0 bg-brand transition-all duration-500 group-hover:w-full"></span>
               <p data-preview-tag class="text-[11px] font-semibold uppercase tracking-[0.2em] text-brand"><?= e($first['tag']) ?></p>
-              <h3 data-preview-name class="mt-2 font-display text-2xl font-semibold tracking-tight sm:text-3xl"><?= e($first['name']) ?></h3>
-              <p data-preview-short class="mt-3 text-sm leading-relaxed text-ink/65"><?= e($first['short']) ?></p>
-              <span class="mt-5 inline-flex items-center gap-2 text-sm font-semibold">
+              <h3 data-preview-name class="mt-1.5 font-display text-xl font-semibold tracking-tight sm:text-2xl"><?= e($first['name']) ?></h3>
+              <p data-preview-short class="mt-2 text-sm leading-relaxed text-ink/65 line-clamp-2"><?= e($first['short']) ?></p>
+              <span class="mt-3 inline-flex items-center gap-2 text-sm font-semibold">
                 <span class="link-u pb-0.5 group-hover:[background-size:100%_1px]">Explore Product</span>
                 <?= icon('arrow-up-right', 'h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5') ?>
               </span>
@@ -215,7 +216,7 @@ foreach ($HERO_SLIDES as $s) {
           </a>
         </div>
 
-        <ul class="flex flex-col justify-center border-t border-ink/10 lg:col-span-5">
+        <ul class="flex flex-col border-t border-ink/10 lg:col-span-6">
           <?php foreach ($items as $i => $p):
               $gIdx = getProductIndex($p['slug']);
               $isActive = $i === 0;
@@ -279,20 +280,7 @@ foreach ($HERO_SLIDES as $s) {
 </section>
 
 <section class="section overflow-hidden bg-paper" data-testid="home-global">
-  <div class="container-x grid gap-14 lg:grid-cols-12 lg:items-center">
-    <div class="lg:col-span-5">
-      <span class="eyebrow mb-6 text-brand">Global Presence</span>
-      <p class="t-stat text-[clamp(5rem,13vw,12rem)] text-ink">
-        <span data-counter="25">25</span><span class="text-brand">+</span>
-      </p>
-      <h2 class="t-h3 mt-2">Countries Served in Exports</h2>
-      <p class="mt-6 max-w-md text-base leading-relaxed text-ink/70"><?= e($EXPORTS_TEXT) ?> Recognized and trusted by international processors across Asia, Africa, Middle East, Europe &amp; the Americas.</p>
-    </div>
-    <div class="lg:col-span-7">
-      <?= render_clip_image('/assets/misc/world-map.jpeg', 'Our Exports - World Map', ['class' => 'aspect-[16/9] w-full', 'imgClass' => '!object-contain bg-white', 'horizontal' => true, 'testid' => 'world-map']) ?>
-    </div>
-  </div>
-  <div class="container-x mt-20 lg:mt-24">
+  <div class="container-x">
     <div class="text-center">
       <h3 class="font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
         <span class="text-brand">Our Valued</span> Clients

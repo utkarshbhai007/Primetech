@@ -69,12 +69,13 @@ function render_mask_lines(array $lines, array $opts = []): string
     $onMount = !empty($opts['onMount']);
     $accent = $opts['accent'] ?? -1;
 
-    $html = '<' . $as . ' class="' . e($class) . '" data-mask-lines' . ($onMount ? ' data-mount="1"' : '') . '>';
+    $html = '<' . $as . ' class="' . e($class) . '"' . ($onMount ? '' : ' data-mask-lines') . '>';
     foreach ($lines as $idx => $l) {
         $d = $delay + $idx * $stagger;
-        $cls = 'block mask-line ' . $lineClass . ($idx === $accent ? ' text-brand' : '');
+        $cls = 'block ' . ($onMount ? 'hero-line ' : 'mask-line ') . $lineClass . ($idx === $accent ? ' text-brand' : '');
+        $styleAttr = $onMount ? 'animation-delay:' . $d . 's' : '--delay:' . $d . 's';
         $html .= '<span class="block overflow-hidden pb-[0.22em] -mb-[0.14em]">'
-            . '<span class="' . e(trim($cls)) . '" style="--delay:' . $d . 's">' . e($l) . '</span>'
+            . '<span class="' . e(trim($cls)) . '" style="' . $styleAttr . '">' . e($l) . '</span>'
             . '</span>';
     }
     $html .= '</' . $as . '>';
@@ -136,7 +137,7 @@ function render_page_hero(array $opts): string
     }
     $html .= render_mask_lines($lines, ['as' => 'h1', 'onMount' => true, 'delay' => 0.15, 'class' => 't-h1 max-w-5xl', 'accent' => count($lines) - 1]);
     if ($intro) {
-        $html .= '<p class="t-lead mt-8 max-w-2xl text-white/75" data-reveal style="--delay:0.35s">' . e($intro) . '</p>';
+        $html .= '<p class="t-lead mt-8 max-w-2xl text-white/75 hero-fade-in" style="--delay:0.42s">' . e($intro) . '</p>';
     }
     $html .= $children;
     $html .= '</div></section>';

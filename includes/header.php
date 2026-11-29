@@ -35,6 +35,7 @@ $defaultPreview = $firstCategoryProducts[0];
   <script>window.BASE_PATH = <?= json_encode(BASE_PATH) ?>;</script>
 </head>
 <body>
+  <?php if (!empty($isHomePage)): ?>
   <div id="page-loader" class="fixed inset-0 z-[80] flex items-center justify-center bg-brand" data-testid="page-loader">
     <div class="loader-inner flex flex-col items-center gap-5">
       <img src="<?= e(url('/assets/misc/logo-white.png')) ?>" alt="Primetech Industries" class="h-14 w-auto brightness-0 invert" />
@@ -43,6 +44,7 @@ $defaultPreview = $firstCategoryProducts[0];
       </div>
     </div>
   </div>
+  <?php endif; ?>
 
   <div id="scroll-progress" class="fixed inset-x-0 top-0 z-[70] h-[2px] origin-left bg-brand" style="transform:scaleX(0)" data-testid="scroll-progress"></div>
 
@@ -89,23 +91,23 @@ $defaultPreview = $firstCategoryProducts[0];
 
     <div id="nav-products-megamenu" class="hidden absolute left-0 right-0 top-full border-t border-ink/10 bg-white text-ink shadow-[0_30px_60px_-30px_rgba(0,0,0,0.35)]" data-testid="nav-products-megamenu">
       <div class="container-x grid grid-cols-12 gap-8 py-10">
-        <?php foreach ($CATEGORIES as $ci => $c): ?>
+        <?php foreach ($CATEGORIES as $ci => $_cat): ?>
           <div class="col-span-3">
             <p class="mb-5 flex items-baseline gap-3 border-b border-ink/10 pb-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-ink/60">
-              <span class="text-brand">0<?= $ci + 1 ?></span> <?= e($c['name']) ?>
+              <span class="text-brand">0<?= $ci + 1 ?></span> <?= e($_cat['name']) ?>
             </p>
             <ul class="space-y-1">
-              <?php foreach (byCategory($c['id']) as $p): ?>
+              <?php foreach (byCategory($_cat['id']) as $_prod): ?>
                 <li>
-                  <a href="<?= e(url('/products/' . $p['slug'])) ?>"
+                  <a href="<?= e(url('/products/' . $_prod['slug'])) ?>"
                      data-mega-item
-                     data-name="<?= e($p['name']) ?>"
-                     data-tag="<?= e($p['tag']) ?>"
-                     data-img="<?= e(url($p['image'])) ?>"
-                     data-href="<?= e(url('/products/' . $p['slug'])) ?>"
-                     data-testid="mega-link-<?= e($p['slug']) ?>"
+                     data-name="<?= e($_prod['name']) ?>"
+                     data-tag="<?= e($_prod['tag']) ?>"
+                     data-img="<?= e(url($_prod['image'])) ?>"
+                     data-href="<?= e(url('/products/' . $_prod['slug'])) ?>"
+                     data-testid="mega-link-<?= e($_prod['slug']) ?>"
                      class="group flex items-center justify-between py-2 text-[15px] font-medium text-ink/80 transition-colors duration-300 hover:text-brand">
-                    <span class="transition-transform duration-300 group-hover:translate-x-1.5"><?= e($p['name']) ?></span>
+                    <span class="transition-transform duration-300 group-hover:translate-x-1.5"><?= e($_prod['name']) ?></span>
                     <?= icon('arrow-up-right', 'h-3.5 w-3.5 opacity-0 transition-opacity duration-300 group-hover:opacity-100') ?>
                   </a>
                 </li>
@@ -150,11 +152,11 @@ $defaultPreview = $firstCategoryProducts[0];
       <div id="mobile-products-panel" class="overflow-hidden" style="height:0px;opacity:0">
         <div class="space-y-6 py-5">
           <a href="<?= e(url('/products')) ?>" class="text-sm font-semibold underline-offset-4 hover:underline" style="color: #ff6b70">View all products</a>
-          <?php foreach ($CATEGORIES as $c): ?>
+          <?php foreach ($CATEGORIES as $_cat): ?>
             <div>
-              <p class="mb-2 text-[11px] uppercase tracking-[0.22em] text-white/60"><?= e($c['name']) ?></p>
-              <?php foreach (byCategory($c['id']) as $p): ?>
-                <a href="<?= e(url('/products/' . $p['slug'])) ?>" class="block py-1.5 text-base text-white/85" data-testid="mobile-product-<?= e($p['slug']) ?>"><?= e($p['name']) ?></a>
+              <p class="mb-2 text-[11px] uppercase tracking-[0.22em] text-white/60"><?= e($_cat['name']) ?></p>
+              <?php foreach (byCategory($_cat['id']) as $_prod): ?>
+                <a href="<?= e(url('/products/' . $_prod['slug'])) ?>" class="block py-1.5 text-base text-white/85" data-testid="mobile-product-<?= e($_prod['slug']) ?>"><?= e($_prod['name']) ?></a>
               <?php endforeach; ?>
             </div>
           <?php endforeach; ?>

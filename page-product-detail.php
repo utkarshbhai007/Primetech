@@ -58,10 +58,10 @@ $renderBullets = function (array $items, int $cols = 2): string {
       </nav>
       <?= render_mask_lines($heroLines, ['as' => 'h1', 'onMount' => true, 'delay' => 0.15, 'class' => 't-h1', 'accent' => count($heroLines) > 1 ? 1 : -1]) ?>
       <?php if (!empty($p['slogan'])): ?>
-        <p class="mt-5 font-display text-xl font-semibold text-white/85"><?= e($p['slogan']) ?></p>
+        <p class="mt-5 font-display text-xl font-semibold text-white/85 hero-fade-in" style="--delay:0.35s"><?= e($p['slogan']) ?></p>
       <?php endif; ?>
-      <p class="t-lead mt-6 max-w-xl text-white/75" data-testid="product-intro"><?= e($p['short']) ?></p>
-      <div class="mt-10 flex flex-wrap gap-3">
+      <p class="t-lead mt-6 max-w-xl text-white/75 hero-fade-in" style="--delay:0.42s" data-testid="product-intro"><?= e($p['short']) ?></p>
+      <div class="mt-10 flex flex-wrap gap-3 hero-fade-in" style="--delay:0.55s">
         <?= render_btn(['to' => '/contact?product=' . urlencode($p['slug']), 'label' => 'Enquire Now', 'class' => 'min-w-[180px]', 'testid' => 'product-enquire']) ?>
         <?= render_btn([
             'href' => $p['brochure']['file'],
